@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>For Angela 🌸</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --pink: #f9a8c9;
+      --blush: #fde8f0;
+      --rose: #e75480;
+      --cream: #fff8f4;
+      --soft: #ffd6e7;
+      --text: #5a3040;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      background-color: var(--cream);
+      font-family: 'Nunito', sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Floating hearts */
+    .hearts-bg { position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:0; overflow:hidden; }
+    .heart-float { position:absolute; opacity:0; animation:floatUp 8s infinite ease-in; }
+    @keyframes floatUp {
+      0%   { opacity:0; transform:translateY(100vh) rotate(0deg); }
+      10%  { opacity:0.4; }
+      90%  { opacity:0.2; }
+      100% { opacity:0; transform:translateY(-10vh) rotate(20deg); }
+    }
+
+    /* Header */
+    header { position:relative; z-index:1; text-align:center; padding:60px 20px 30px; }
+    .title-tag {
+      display:inline-block; background:white;
+      border:3px dashed var(--pink); border-radius:20px;
+      padding:30px 50px; box-shadow:6px 6px 0 var(--pink);
+      animation:popIn 0.7s cubic-bezier(0.175,0.885,0.32,1.275) both;
+    }
+    @keyframes popIn {
+      from { opacity:0; transform:scale(0.7) rotate(-3deg); }
+      to   { opacity:1; transform:scale(1) rotate(0deg); }
+    }
+    .title-tag h1 {
+      font-family:'Pacifico',cursive; font-size:clamp(2rem,6vw,3.5rem);
+      color:var(--rose); text-shadow:3px 3px 0 var(--soft); line-height:1.2;
+    }
+    .title-tag p { font-family:'Dancing Script',cursive; font-size:1.3rem; color:#c06080; margin-top:8px; }
+    .sticker-row { font-size:1.8rem; margin-top:10px; letter-spacing:6px; }
+
+    /* Layout */
+    .layout {
+      display:flex; align-items:flex-start;
+      max-width:1300px; margin:0 auto;
+      padding:0 20px; gap:28px;
+      position:relative; z-index:1;
+    }
+    .main-content { flex:1; min-width:0; }
+
+    /* Scrapbook grid */
+    .scrapbook {
+      display:grid;
+      grid-template-columns:repeat(auto-fill, minmax(260px,1fr));
+      gap:30px; padding:20px 0 60px;
+    }
+
+    /* Photo card */
+    .photo-card {
+      background:white; border-radius:4px;
+      padding:16px 16px 40px;
+      box-shadow:4px 4px 14px rgba(200,100,130,0.15);
+      transition:transform 0.3s ease, box-shadow 0.3s ease;
+      position:relative; animation:cardDrop 0.6s ease both;
+    }
+    .photo-card:nth-child(odd)  { transform:rotate(-1.5deg); }
+    .photo-card:nth-child(even) { transform:rotate(1.5deg); }
+    .photo-card:hover {
+      transform:rotate(0deg) scale(1.04) translateY(-6px) !important;
+      box-shadow:8px 12px 30px rgba(200,100,130,0.3); z-index:10;
+    }
+    @keyframes cardDrop { from { opacity:0; transform:translateY(-30px) rotate(-4deg); } }
+    .photo-card:nth-child(1){animation-delay:0.1s}
+    .photo-card:nth-child(2){animation-delay:0.2s}
+    .photo-card:nth-child(3){animation-delay:0.3s}
+    .photo-card:nth-child(4){animation-delay:0.4s}
+    .photo-card:nth-child(5){animation-delay:0.5s}
+    .photo-card:nth-child(6){animation-delay:0.6s}
+
+    .tape {
+      position:absolute; top:-14px; left:50%; transform:translateX(-50%);
+      width:70px; height:26px; background:rgba(255,211,100,0.55);
+      border-radius:3px; box-shadow:0 1px 3px rgba(0,0,0,0.1);
+    }
+    .photo-slot {
+      width:100%; aspect-ratio:4/3; border-radius:3px;
+      overflow:hidden; border:2px solid var(--pink); cursor:pointer;
+    }
+    .photo-slot img {
+      width:100%; height:100%; object-fit:cover; display:block;
+      transition:transform 0.3s ease;
+    }
+    .photo-slot:hover img { transform:scale(1.05); }
+
+    .caption { margin-top:14px; text-align:center; }
+    .caption-text {
+      font-family:'Dancing Script',cursive; font-size:1.15rem;
+      color:var(--rose); background:none; border:none;
+      border-bottom:2px dashed var(--pink); width:100%;
+      text-align:center; outline:none; padding:2px 6px; font-weight:600;
+    }
+    .caption-text::placeholder { color:#e0b0c0; }
+    .card-sticker { position:absolute; bottom:10px; right:14px; font-size:1.2rem; }
+
+    /* Love note */
+    .love-note {
+      background:linear-gradient(135deg,#fff0f5,#fde8f0);
+      border:3px solid var(--pink); border-radius:4px;
+      padding:30px 24px; box-shadow:4px 4px 14px rgba(200,100,130,0.15);
+      text-align:center; animation:cardDrop 0.6s ease 0.65s both;
+      position:relative; transform:rotate(1deg);
+    }
+    .love-note:hover {
+      transform:rotate(0deg) scale(1.02) translateY(-4px);
+      box-shadow:8px 10px 28px rgba(200,100,130,0.25); transition:all 0.3s ease;
+    }
+    .love-note h3 { font-family:'Pacifico',cursive; color:var(--rose); font-size:1.4rem; margin-bottom:12px; }
+    .love-note p  { font-family:'Dancing Script',cursive; font-size:1.1rem; color:#a05070; line-height:1.8; }
+
+    /* ── MUSIC PLAYER SIDEBAR ── */
+    .music-sidebar { width:230px; flex-shrink:0; position:sticky; top:30px; margin-top:40px; }
+    .player-card {
+      background:white; border:3px dashed var(--pink);
+      border-radius:20px; padding:22px 18px 20px;
+      box-shadow:5px 5px 0 var(--pink); text-align:center;
+      animation:popIn 0.7s cubic-bezier(0.175,0.885,0.32,1.275) 0.3s both;
+    }
+    .player-title { font-family:'Pacifico',cursive; color:var(--rose); font-size:1rem; margin-bottom:14px; }
+
+    /* Vinyl */
+    .vinyl {
+      width:110px; height:110px; border-radius:50%;
+      background:conic-gradient(#2a2a2a 0deg,#3a3a3a 30deg,#1a1a1a 60deg,#3a3a3a 90deg,
+        #2a2a2a 120deg,#1a1a1a 150deg,#3a3a3a 180deg,#2a2a2a 210deg,
+        #1a1a1a 240deg,#3a3a3a 270deg,#2a2a2a 300deg,#1a1a1a 330deg,#2a2a2a 360deg);
+      margin:0 auto 14px; position:relative;
+      box-shadow:0 4px 16px rgba(0,0,0,0.3);
+    }
+    .vinyl.spinning { animation:spin 3s linear infinite; }
+    @keyframes spin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+    .vinyl::after {
+      content:''; position:absolute; top:50%; left:50%;
+      transform:translate(-50%,-50%);
+      width:28px; height:28px; border-radius:50%;
+      background:radial-gradient(circle,#f9a8c9 0%,#e75480 60%,#c0406a 100%);
+      box-shadow:0 0 8px rgba(231,84,128,0.5);
+    }
+
+    .song-name   { font-family:'Dancing Script',cursive; font-size:1.05rem; color:var(--rose); font-weight:600; margin-bottom:3px; }
+    .song-artist { font-size:0.75rem; color:#c090a8; margin-bottom:12px; }
+
+    /* Progress */
+    .progress-wrap {
+      background:var(--blush); border-radius:10px;
+      height:6px; margin-bottom:6px; cursor:pointer; overflow:hidden;
+    }
+    .progress-bar {
+      height:100%; background:linear-gradient(90deg,var(--pink),var(--rose));
+      border-radius:10px; width:0%; transition:width 0.4s linear;
+    }
+    .time-row { display:flex; justify-content:space-between; font-size:0.7rem; color:#c090a8; margin-bottom:14px; }
+
+    /* Controls */
+    .controls { display:flex; align-items:center; justify-content:center; gap:10px; margin-bottom:14px; }
+    .ctrl-btn {
+      background:var(--blush); border:none; border-radius:50%;
+      width:38px; height:38px; font-size:1rem; cursor:pointer;
+      transition:background 0.2s, transform 0.1s;
+      display:flex; align-items:center; justify-content:center;
+    }
+    .ctrl-btn:hover { background:var(--soft); transform:scale(1.1); }
+    .play-btn {
+      background:var(--rose) !important; color:white;
+      width:48px !important; height:48px !important; font-size:1.2rem !important;
+      box-shadow:3px 3px 0 #c0406a;
+    }
+    .play-btn:hover { background:#c0406a !important; }
+
+    /* Volume */
+    .volume-row { display:flex; align-items:center; gap:8px; font-size:0.85rem; }
+    .volume-row span { color:#c090a8; }
+    input[type="range"].vol-slider {
+      flex:1; -webkit-appearance:none; height:4px;
+      border-radius:4px; background:var(--blush); outline:none;
+    }
+    input[type="range"].vol-slider::-webkit-slider-thumb {
+      -webkit-appearance:none; width:14px; height:14px;
+      border-radius:50%; background:var(--rose); cursor:pointer;
+    }
+
+    /* Footer */
+    footer { position:relative; z-index:1; text-align:center; padding:20px;
+      font-family:'Dancing Script',cursive; font-size:1.3rem; color:#c06080; }
+
+    /* Lightbox */
+    .lightbox {
+      display:none; position:fixed; inset:0;
+      background:rgba(90,20,40,0.85); z-index:100;
+      align-items:center; justify-content:center; backdrop-filter:blur(4px);
+    }
+    .lightbox.active { display:flex; }
+    .lightbox img {
+      max-width:88vw; max-height:85vh; border-radius:6px;
+      border:6px solid white; box-shadow:0 10px 40px rgba(0,0,0,0.5);
+      animation:popIn 0.3s ease;
+    }
+    .lightbox-close {
+      position:absolute; top:24px; right:30px;
+      background:var(--rose); border:none; border-radius:50%;
+      width:44px; height:44px; font-size:1.4rem; color:white; cursor:pointer;
+    }
+
+    @media(max-width:768px){
+      .layout { flex-direction:column; }
+      .music-sidebar { width:100%; position:static; margin-top:0; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="hearts-bg" id="heartsContainer"></div>
+
+<header>
+  <div class="title-tag">
+    <h1>Our Sweet Moments 🌸</h1>
+    <p>A little scrapbook made just for Angela</p>
+    <div class="sticker-row">💕 🌷 🍓 🌸 💌</div>
+  </div>
+</header>
+
+<div class="layout">
+
+  <!-- ═══════════════════════════════
+       SCRAPBOOK
+  ════════════════════════════════ -->
+  <div class="main-content">
+    <div class="scrapbook">
+
+      <!-- ╔══════════════════════════════╗
+           ║  PHOTO 1                     ║
+           ║  → change "photo1.jpg"       ║
+           ║  → change the caption text   ║
+           ╚══════════════════════════════╝ -->
+      <div class="photo-card">
+        <div class="tape"></div>
+        <div class="photo-slot" onclick="openLightbox('photo1.jpg')">
+          <img src="1.jpg" alt="Photo 1"/>
+        </div>
+        <div class="caption">
+          <input class="caption-text" value=" 💕"/>
+        </div>
+        <span class="card-sticker">🌸</span>
+      </div>
+
+      <!-- ╔══════════════════════════════╗
+           ║  PHOTO 2                     ║
+           ║  → change "photo2.jpg"       ║
+           ╚══════════════════════════════╝ -->
+      <div class="photo-card">
+        <div class="tape"></div>
+        <div class="photo-slot" onclick="openLightbox('photo2.jpg')">
+          <img src="2.jpg" alt="Photo 2"/>
+        </div>
+        <div class="caption">
+          <input class="caption-text" value=" 😊"/>
+        </div>
+        <span class="card-sticker">💖</span>
+      </div>
+
+      <!-- ╔══════════════════════════════╗
+           ║  PHOTO 3                     ║
+           ║  → change "photo3.jpg"       ║
+           ╚══════════════════════════════╝ -->
+      <div class="photo-card">
+        <div class="tape"></div>
+        <div class="photo-slot" onclick="openLightbox('photo3.jpg')">
+          <img src="3.jpg" alt="Photo 3"/>
+        </div>
+        <div class="caption">
+          <input class="caption-text" value=" 🌷"/>
+        </div>
+        <span class="card-sticker">🍓</span>
+      </div>
+
+      <!-- Love note -->
+      <div class="love-note">
+        <div class="tape"></div>
+        <h3>Hey Angela 💌</h3>
+        <p>
+          Every moment with you is a memory<br/>
+          
+        </p>
+      </div>
+
+      <!-- ╔══════════════════════════════╗
+           ║  PHOTO 4                     ║
+           ║  → change "photo4.jpg"       ║
+           ╚══════════════════════════════╝ -->
+      <div class="photo-card">
+        <div class="tape"></div>
+        <div class="photo-slot" onclick="openLightbox('photo4.jpg')">
+          <img src="4.jpg" alt="Photo 4"/>
+        </div>
+        <div class="caption">
+          <input class="caption-text" value=" ✨"/>
+        </div>
+        <span class="card-sticker">🌷</span>
+      </div>
+
+      <!-- ╔══════════════════════════════╗
+           ║  PHOTO 5                     ║
+           ║  → change "photo5.jpg"       ║
+           ╚══════════════════════════════╝ -->
+      <div class="photo-card">
+        <div class="tape"></div>
+        <div class="photo-slot" onclick="openLightbox('photo5.jpg')">
+          <img src="5.jpg" alt="Photo 5"/>
+        </div>
+        <div class="caption">
+          <input class="caption-text" value=" 💝"/>
+        </div>
+        <span class="card-sticker">✨</span>
+      </div>
+
+      <!-- ╔══════════════════════════════╗
+           ║  PHOTO 6                     ║
+           ║  → change "photo6.jpg"       ║
+           ╚══════════════════════════════╝ -->
+      <div class="photo-card">
+        <div class="tape"></div>
+        <div class="photo-slot" onclick="openLightbox('photo6.jpg')">
+          <img src="6.jpg" alt="Photo 6"/>
+        </div>
+        <div class="caption">
+          <input class="caption-text" value="🌸"/>
+        </div>
+        <span class="card-sticker">💝</span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════
+       MUSIC PLAYER SIDEBAR
+  ════════════════════════════════ -->
+  <div class="music-sidebar">
+    <div class="player-card">
+      <div class="player-title">🎵 </div>
+
+      <div class="vinyl" id="vinyl"></div>
+
+      <!-- ╔══════════════════════════════╗
+           ║  SONG INFO                   ║
+           ║  → change the title & artist ║
+           ╚══════════════════════════════╝ -->
+      <div class="song-name">Until I Found You</div>
+      <div class="song-artist">Stephen Sanchez</div>
+
+      <div class="progress-wrap" id="progressWrap">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+      <div class="time-row">
+        <span id="currentTime">0:00</span>
+        <span id="duration">0:00</span>
+      </div>
+
+      <div class="controls">
+        <button class="ctrl-btn" onclick="rewind()" title="Rewind 10s">⏪</button>
+        <button class="ctrl-btn play-btn" id="playBtn" onclick="togglePlay()">▶</button>
+        <button class="ctrl-btn" onclick="forward()" title="Forward 10s">⏩</button>
+      </div>
+
+      <div class="volume-row">
+        <span>🔈</span>
+        <input type="range" class="vol-slider" id="volSlider"
+               min="0" max="1" step="0.01" value="0.7"
+               oninput="audio.volume = this.value"/>
+        <span>🔊</span>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end .layout -->
+
+<!-- ╔══════════════════════════════════════╗
+     ║  AUDIO SOURCE                        ║
+     ║  → change "song.mp3" to your file    ║
+     ╚══════════════════════════════════════╝ -->
+<audio id="audioPlayer" src="step.mp3" preload="metadata"></audio>
+
+<footer>made with 💗 just for you, Angela 🌸</footer>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">×</button>
+  <img id="lightbox-img" src="" alt=""/>
+</div>
+
+<script>
+  const audio   = document.getElementById('audioPlayer');
+  const playBtn = document.getElementById('playBtn');
+  const vinyl   = document.getElementById('vinyl');
+  let   playing = false;
+
+  function togglePlay() {
+    if (playing) {
+      audio.pause();
+      playBtn.textContent = '▶';
+      vinyl.classList.remove('spinning');
+    } else {
+      audio.play();
+      playBtn.textContent = '⏸';
+      vinyl.classList.add('spinning');
+    }
+    playing = !playing;
+  }
+
+  function rewind()  { audio.currentTime = Math.max(0, audio.currentTime - 10); }
+  function forward() { audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 10); }
+
+  audio.addEventListener('timeupdate', () => {
+    if (!audio.duration) return;
+    document.getElementById('progressBar').style.width =
+      (audio.currentTime / audio.duration * 100) + '%';
+    document.getElementById('currentTime').textContent = fmt(audio.currentTime);
+  });
+
+  audio.addEventListener('loadedmetadata', () => {
+    document.getElementById('duration').textContent = fmt(audio.duration);
+  });
+
+  audio.addEventListener('ended', () => {
+    playBtn.textContent = '▶';
+    vinyl.classList.remove('spinning');
+    playing = false;
+  });
+
+  document.getElementById('progressWrap').addEventListener('click', function(e) {
+    const pct = (e.clientX - this.getBoundingClientRect().left) / this.offsetWidth;
+    audio.currentTime = pct * audio.duration;
+  });
+
+  function fmt(s) {
+    const m = Math.floor(s / 60), sec = Math.floor(s % 60);
+    return m + ':' + (sec < 10 ? '0' : '') + sec;
+  }
+
+  audio.volume = 0.7;
+
+  // Lightbox
+  function openLightbox(src) {
+    document.getElementById('lightbox-img').src = src;
+    document.getElementById('lightbox').classList.add('active');
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('active');
+  }
+
+  // Floating hearts
+  const emojis = ['💕','🌸','💖','✨','🌷','💝','🍓','💗'];
+  const bg = document.getElementById('heartsContainer');
+  for (let i = 0; i < 18; i++) {
+    const h = document.createElement('span');
+    h.className = 'heart-float';
+    h.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    h.style.left = Math.random() * 100 + 'vw';
+    h.style.animationDelay = (Math.random() * 8) + 's';
+    h.style.animationDuration = (6 + Math.random() * 6) + 's';
+    h.style.fontSize = (0.8 + Math.random() * 1.2) + 'rem';
+    bg.appendChild(h);
+  }
+</script>
+</body>
+</html>
